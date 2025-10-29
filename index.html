@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>B4 ( Bioenergetics ) Interactive End of Unit Assessment</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Use Inter font -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f7f7;
+        }
+        /* Custom scrollbar for better visibility */
+        textarea::-webkit-scrollbar {
+            width: 8px;
+        }
+        textarea::-webkit-scrollbar-thumb {
+            background-color: #3b82f6;
+            border-radius: 4px;
+        }
+        .timer-red {
+            background-color: #fee2e2;
+            color: #ef4444;
+            border: 1px solid #fca5a5;
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary': '#1d4ed8',
+                        'secondary': '#f97316',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="min-h-screen p-4 sm:p-8">
+
+    <!-- Main Application Container -->
+    <div id="app" class="max-w-4xl mx-auto bg-white shadow-xl rounded-xl p-6 sm:p-8">
+
+        <h1 class="text-3xl sm:text-4xl font-extrabold text-primary text-center mb-6">
+            B4 ( Bioenergetics ) Interactive End of Unit Assessment
+        </h1>
+        <p class="text-center text-gray-500 mb-6">Answer the questions below. You have 30 minutes. All questions are worth 6 marks (24 marks total).</p>
+
+        <!-- Timer -->
+        <div id="timer-box" class="flex items-center justify-center p-3 mb-8 rounded-lg shadow-md transition-colors bg-blue-50">
+            <svg class="w-6 h-6 mr-3 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+            <span class="text-xl font-bold text-primary">Time Remaining: <span id="timer">30:00</span></span>
+        </div>
+
+        <!-- Question Form -->
+        <form id="assessment-form">
+            
+            <!-- Question 1 -->
+            <div class="mb-8 p-5 bg-gray-50 rounded-lg shadow-sm border border-gray-200">
+                <h2 class="text-lg font-semibold text-gray-800 mb-2">Question 1 (6 Marks)</h2>
+                <p class="text-gray-700 mb-3">
+                    A horticulturalist wants to find out which colour of light produces the fastest rate of photosynthesis in tomato plants grown in a greenhouse.<br>
+                    Describe how the horticulturalist could plan an investigation to test how different colours of light affect the rate of photosynthesis.
+                    In your answer, explain how the results could help improve crop growth and food production in real-life settings.
+                </p>
+                <textarea id="q1_answer" rows="8" class="w-full p-3 border border-gray-300 rounded-md focus:ring-primary focus:border-primary transition duration-150" placeholder="Type your answer here..."></textarea>
+            </div>
+
+            <!-- Question 2 -->
+            <div class="mb-8 p-5 bg-gray-50 rounded-lg shadow-sm border border-gray-200">
+                <h2 class="text-lg font-semibold text-gray-800 mb-2">Question 2 (6 Marks)</h2>
+                <p class="text-gray-700 mb-3">
+                    A personal trainer is monitoring how athletes recover after intense sprinting sessions. She notices that their breathing and heart rate remain high for several minutes after they stop exercising.<br>
+                    Evaluate what happens in the body during and after vigorous exercise, including how oxygen debt is created and repaid.
+                    In your answer, explain the causes and effects of oxygen debt and discuss how understanding this process can help athletes improve performance and recovery.
+                </p>
+                <textarea id="q2_answer" rows="8" class="w-full p-3 border border-gray-300 rounded-md focus:ring-primary focus:border-primary transition duration-150" placeholder="Type your answer here..."></textarea>
+            </div>
+
+            <!-- Question 3 -->
+            <div class="mb-8 p-5 bg-gray-50 rounded-lg shadow-sm border border-gray-200">
+                <h2 class="text-lg font-semibold text-gray-800 mb-2">Question 3 (6 Marks)</h2>
+                <p class="text-gray-700 mb-3">
+                    A brewery uses yeast to produce beer through the process of fermentation.
+                    Describe the process of fermentation in beer production and evaluate how controlling factors such as temperature, pH, and sugar concentration can affect the rate of fermentation and the quality of the final product.
+                    In your answer, refer to the importance of maintaining optimal conditions in brewing industries.
+                </p>
+                <textarea id="q3_answer" rows="8" class="w-full p-3 border border-gray-300 rounded-md focus:ring-primary focus:border-primary transition duration-150" placeholder="Type your answer here..."></textarea>
+            </div>
+
+            <!-- Question 4 -->
+            <div class="mb-8 p-5 bg-gray-50 rounded-lg shadow-sm border border-gray-200">
+                <h2 class="text-lg font-semibold text-gray-800 mb-2">Question 4 (6 Marks)</h2>
+                <p class="text-gray-700 mb-3">
+                    A fitness coach is studying how different diets and exercise routines affect the metabolic rate of their clients. Some clients eat high-protein diets, while others follow low-calorie plans.<br>
+                    Evaluate how different lifestyle factors influence a person’s metabolic rate.
+                    In your answer, explain how understanding metabolism can help people maintain a healthy weight, improve fitness, and reduce the risk of metabolic diseases such as diabetes.
+                </p>
+                <textarea id="q4_answer" rows="8" class="w-full p-3 border border-gray-300 rounded-md focus:ring-primary focus:border-primary transition duration-150" placeholder="Type your answer here..."></textarea>
+            </div>
+
+            <button type="submit" id="submit-button" class="w-full py-3 px-6 bg-primary text-white font-bold rounded-lg shadow-lg hover:bg-blue-700 transition duration-300 disabled:opacity-50 flex items-center justify-center">
+                Submit & Get Results
+            </button>
+        </form>
+
+        <!-- Loading Spinner -->
+        <div id="loading" class="hidden text-center mt-8 p-6 bg-yellow-50 rounded-lg border border-yellow-200">
+            <div class="loader ease-linear rounded-full border-4 border-t-4 border-gray-200 h-12 w-12 mb-4 mx-auto" style="border-top-color: #f97316;"></div>
+            <p class="text-lg font-semibold text-secondary">Marking in progress... Please wait while the AI examiner evaluates your responses.</p>
+        </div>
+
+        <!-- Results Display Area -->
+        <div id="results-container" class="hidden mt-8">
+            <h2 class="text-2xl font-bold text-center text-green-700 mb-6 p-3 bg-green-100 rounded-lg shadow-md">Assessment Complete! Your Results:</h2>
+
+            <!-- Summary Card -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8 text-center">
+                <div class="p-4 bg-primary text-white rounded-lg shadow-md">
+                    <p class="text-sm">Total Marks</p>
+                    <p id="total-score" class="text-3xl font-extrabold">0/24</p>
+                </div>
+                <div class="p-4 bg-secondary text-white rounded-lg shadow-md">
+                    <p class="text-sm">Percentage Score</p>
+                    <p id="percentage-score" class="text-3xl font-extrabold">0%</p>
+                </div>
+                <div class="p-4 bg-green-600 text-white rounded-lg shadow-md">
+                    <p class="text-sm">Final Grade</p>
+                    <p id="final-grade" class="text-3xl font-extrabold">U</p>
+                </div>
+            </div>
+
+            <!-- Detailed Feedback -->
+            <h3 class="text-xl font-bold text-gray-800 mb-4 border-b pb-2">Detailed Question Feedback:</h3>
+            <div id="feedback-details" class="space-y-6">
+                <!-- Feedback for each question will be injected here -->
+            </div>
+        </div>
+        
+        <!-- Custom Loader CSS -->
+        <style>
+            .loader {
+                border-top-color: #3b82f6;
+                -webkit-animation: spin 1s linear infinite;
+                animation: spin 1s linear infinite;
+            }
+            @-webkit-keyframes spin {
+                0% { -webkit-transform: rotate(0deg); }
+                100% { -webkit-transform: rotate(360deg); }
+            }
+            @keyframes spin {
+                0% { transform: rotate(0deg); }
+                100% { transform: rotate(360deg); }
+            }
+        </style>
+    </div>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // --- Firebase/Canvas Boilerplate ---
+        // Ensure these variables are available (provided by the Canvas environment)
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null;
+        const initialAuthToken = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
+
+        // The API Key is intentionally left empty; the Canvas environment provides it at runtime.
+        const apiKey = "AIzaSyAlLpnBHQ938_-Y-DY0kzWTmutROrMfVFE";
+        const API_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+        const MAX_RETRIES = 5;
+        const TOTAL_MARKS = 24;
+        const MAX_MARK_PER_Q = 6;
+
+        // --- Grade Boundaries ---
+        const GRADE_BOUNDARIES = [
+            { percentage: 75, grade: 'Grade 9', color: 'bg-indigo-600' },
+            { percentage: 70, grade: 'Grade 8', color: 'bg-emerald-600' },
+            { percentage: 60, grade: 'Grade 7', color: 'bg-green-600' },
+            { percentage: 50, grade: 'Grade 6', color: 'bg-lime-600' },
+            { percentage: 45, grade: 'Grade 5', color: 'bg-yellow-600' },
+            { percentage: 40, grade: 'Grade 4', color: 'bg-amber-600' },
+            { percentage: 30, grade: 'Grade 3', color: 'bg-orange-600' },
+            { percentage: 20, grade: 'Grade 2', color: 'bg-red-600' },
+            { percentage: 10, grade: 'Grade 1', color: 'bg-rose-600' },
+            { percentage: 0, grade: 'U', color: 'bg-gray-500' },
+        ];
+
+        // --- Timer Logic ---
+        let timeInSeconds = 30 * 60; // 30 minutes
+        let timerInterval;
+        const timerElement = document.getElementById('timer');
+        const timerBox = document.getElementById('timer-box');
+
+        function formatTime(seconds) {
+            const minutes = Math.floor(seconds / 60);
+            const remainingSeconds = seconds % 60;
+            return `${String(minutes).padStart(2, '0')}:${String(remainingSeconds).padStart(2, '0')}`;
+        }
+
+        function startTimer() {
+            timerInterval = setInterval(() => {
+                if (timeInSeconds <= 0) {
+                    clearInterval(timerInterval);
+                    timerElement.textContent = "00:00";
+                    timerBox.classList.add('timer-red');
+                    document.getElementById('submit-button').click(); // Auto-submit on timeout
+                    return;
+                }
+                if (timeInSeconds <= 5 * 60) { // 5 minutes remaining
+                    timerBox.classList.add('timer-red');
+                    timerBox.classList.remove('bg-blue-50', 'text-primary');
+                }
+                timeInSeconds--;
+                timerElement.textContent = formatTime(timeInSeconds);
+            }, 1000);
+        }
+
+        function stopTimer() {
+            clearInterval(timerInterval);
+        }
+
+        // --- Core Grading Logic (AI API Call) ---
+
+        /**
+         * Generic function to make the Gemini API call with exponential backoff.
+         * Enforces structured JSON output for grading.
+         */
+        async function fetchWithBackoff(payload, retries = 0) {
+            try {
+                const response = await fetch(API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                if (response.status === 429 && retries < MAX_RETRIES) {
+                    const delay = Math.pow(2, retries) * 1000 + Math.random() * 1000;
+                    await new Promise(resolve => setTimeout(resolve, delay));
+                    return fetchWithBackoff(payload, retries + 1);
+                }
+
+                if (!response.ok) {
+                    throw new Error(`API call failed with status: ${response.status}`);
+                }
+
+                const result = await response.json();
+                const jsonText = result.candidates?.[0]?.content?.parts?.[0]?.text;
+                if (!jsonText) {
+                    throw new Error("No content received from AI.");
+                }
+                
+                return JSON.parse(jsonText);
+
+            } catch (error) {
+                console.error("Error during API call:", error);
+                throw new Error("Failed to get a response from the AI examiner after multiple attempts. Please try again.");
+            }
+        }
+
+        async function checkAnswer(questionText, maxMarks, studentAnswer) {
+            const systemPrompt = `You are a strict but fair senior science examiner specializing in GCSE Biology (Bioenergetics).
+            Your task is to grade a student's response and provide detailed, constructive feedback tailored to the GCSE specification.
+            1. Grade the answer based on its scientific accuracy, depth, and relevance to the question and mark allocation. The maximum mark is ${maxMarks}.
+            2. Provide comprehensive, paragraph-form feedback. The feedback should explicitly mention key concepts that were well-covered and areas that require further development or missing points.
+            3. Your output MUST be a JSON object conforming strictly to the provided schema. Do NOT include any markdown formatting (like *** or **).`;
+            
+            const userQuery = `Question (Maximum ${maxMarks} marks):\n---\n${questionText}\n---\nStudent Answer:\n---\n${studentAnswer}\n---`;
+
+            const payload = {
+                contents: [{ parts: [{ text: userQuery }] }],
+                systemInstruction: { parts: [{ text: systemPrompt }] },
+                generationConfig: {
+                    responseMimeType: "application/json",
+                    responseSchema: {
+                        type: "OBJECT",
+                        properties: {
+                            "mark": {
+                                "type": "INTEGER",
+                                "description": `The score awarded out of ${maxMarks}.`
+                            },
+                            "feedback": {
+                                "type": "STRING",
+                                "description": "Detailed, constructive feedback for the student in paragraph form."
+                            }
+                        },
+                        "propertyOrdering": ["mark", "feedback"]
+                    }
+                }
+            };
+
+            return fetchWithBackoff(payload);
+        }
+
+        // --- Grading and Display Logic ---
+
+        function getGrade(percentage) {
+            for (const boundary of GRADE_BOUNDARIES) {
+                if (percentage >= boundary.percentage) {
+                    return boundary;
+                }
+            }
+            return GRADE_BOUNDARIES[GRADE_BOUNDARIES.length - 1]; // Should be 'U'
+        }
+
+        async function handleSubmit(event) {
+            event.preventDefault();
+            stopTimer();
+            
+            const submitBtn = document.getElementById('submit-button');
+            const loadingDiv = document.getElementById('loading');
+            const formDiv = document.getElementById('assessment-form');
+
+            // 1. Hide form, show loading
+            submitBtn.disabled = true;
+            formDiv.style.pointerEvents = 'none'; // Disable interaction with form elements
+            loadingDiv.classList.remove('hidden');
+
+            const questions = [
+                { id: 'q1', text: document.querySelector('#assessment-form > div:nth-child(1) p.text-gray-700').textContent.trim(), answer: document.getElementById('q1_answer').value.trim() },
+                { id: 'q2', text: document.querySelector('#assessment-form > div:nth-child(2) p.text-gray-700').textContent.trim(), answer: document.getElementById('q2_answer').value.trim() },
+                { id: 'q3', text: document.querySelector('#assessment-form > div:nth-child(3) p.text-gray-700').textContent.trim(), answer: document.getElementById('q3_answer').value.trim() },
+                { id: 'q4', text: document.querySelector('#assessment-form > div:nth-child(4) p.text-gray-700').textContent.trim(), answer: document.getElementById('q4_answer').value.trim() },
+            ];
+
+            const results = [];
+            let totalMarksObtained = 0;
+            const feedbackDetails = document.getElementById('feedback-details');
+            feedbackDetails.innerHTML = ''; // Clear previous results
+
+            try {
+                for (let i = 0; i < questions.length; i++) {
+                    const q = questions[i];
+                    
+                    // Show progress
+                    document.querySelector('#loading p').textContent = `Marking question ${i + 1} of 4...`;
+
+                    if (q.answer.length < 5) {
+                        // Treat very short answers as 0 marks with minimal feedback
+                        results.push({ mark: 0, feedback: "Response was too brief. Please provide a detailed answer to address all parts of the 6-mark question." });
+                    } else {
+                        const markResult = await checkAnswer(q.text, MAX_MARK_PER_Q, q.answer);
+                        results.push(markResult);
+                    }
+                    totalMarksObtained += results[i].mark;
+
+                    // Immediately update UI with feedback for this question
+                    const feedbackHTML = `
+                        <div class="p-4 border-l-4 border-primary bg-blue-50 rounded-lg shadow-sm">
+                            <h4 class="text-lg font-bold text-gray-800 mb-2">Question ${i + 1} Score: <span class="text-primary">${results[i].mark}/${MAX_MARK_PER_Q}</span></h4>
+                            <p class="text-sm font-semibold text-gray-600 mb-2">Your Answer:</p>
+                            <p class="p-3 bg-white rounded-md whitespace-pre-wrap border mb-3 text-sm italic">${q.answer}</p>
+                            <p class="text-sm font-semibold text-gray-600 mb-2">Examiner Feedback:</p>
+                            <p class="text-gray-700 text-sm">${results[i].feedback}</p>
+                        </div>
+                    `;
+                    feedbackDetails.innerHTML += feedbackHTML;
+                }
+
+                // 2. Final calculations and display
+                const percentage = Math.round((totalMarksObtained / TOTAL_MARKS) * 100);
+                const finalGrade = getGrade(percentage);
+
+                document.getElementById('total-score').textContent = `${totalMarksObtained}/${TOTAL_MARKS}`;
+                document.getElementById('percentage-score').textContent = `${percentage}%`;
+                
+                const gradeElement = document.getElementById('final-grade');
+                gradeElement.textContent = finalGrade.grade;
+                
+                // Update Grade background color
+                document.querySelector('#results-container .sm\\:grid-cols-3 > div:nth-child(3)').className = `p-4 text-white rounded-lg shadow-md ${finalGrade.color}`;
+
+
+            } catch (error) {
+                console.error("Overall grading error:", error.message);
+                document.getElementById('results-container').innerHTML = `<p class="text-red-600 font-bold p-4 bg-red-100 rounded-lg">Error: ${error.message}</p>`;
+            } finally {
+                // 3. Hide loading, show results
+                loadingDiv.classList.add('hidden');
+                formDiv.classList.add('hidden');
+                document.getElementById('results-container').classList.remove('hidden');
+            }
+        }
+
+        // --- Initialization ---
+        document.addEventListener('DOMContentLoaded', () => {
+            // Set up initial timer display
+            timerElement.textContent = formatTime(timeInSeconds);
+            startTimer();
+
+            // Set up form submission handler
+            document.getElementById('assessment-form').addEventListener('submit', handleSubmit);
+        });
+    </script>
+</body>
+</html>
